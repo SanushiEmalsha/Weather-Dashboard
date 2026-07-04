@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <!-- LEFT SIDE -->
+    <section class="current-weather">
+
+        <!-- SEARCH -->
+        <div class="search-bar">
+            <input type="search" id="searchInput" placeholder="Search for a city...">
+        </div>
+
+        <!-- WEATHER OVERVIEW -->
+        <section class="weather-overview">
+
+            <div class="weather-info">
+
+                <h2 id="cityName">Colombo</h2>
+
+                <p id="humidity-text">Chance of Rain: 80%</p>
+
+                <h1 id="currentTemp">31°C</h1>
+
+            </div>
+
+            <div class="weather-icon">
+                <img id="weatherIcon" src="images/sun.png" alt="Weather Icon">
+            </div>
+
+        </section>
+
+        <!-- TODAY FORECAST -->
+        <section class="today-forecast">
+
+            <h3>Today's Forecast</h3>
+
+            <div class="forecast-container" id="forecast-container">
+
+                <div class="forecast-card">
+                    <p class="forecast-time">6:00 AM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">30°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <p class="forecast-time">9:00 AM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">32°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <p class="forecast-time">12:00 PM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">33°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <p class="forecast-time">3:00 PM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">32°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <p class="forecast-time">6:00 PM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">29°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <p class="forecast-time">9:00 PM</p>
+                    <img src="images/sun.png" alt="">
+                    <p class="forecast-temp">27°C</p>
+                </div>
+            
+
+            </div>
+
+        </section>
+
+        <!-- AIR CONDITIONS -->
+        <section class="air-conditions">
+
+            <h3>Air Conditions</h3>
+
+            <div class="air-condition-grid">
+
+                <div class="condition-card">
+                    <h4><i class="fa-solid fa-temperature-half"></i> Real Feel</h4>
+                    <p id="realFeel">34°C</p>
+                </div>
+
+                <div class="condition-card">
+                    <h4><i class="fa-solid fa-wind"></i> Wind</h4>
+                    <p id="windSpeed">10 km/h</p>
+                </div>
+
+                <div class="condition-card">
+                    <h4><i class="fa-solid fa-tint"></i> Humidity</h4>
+                    <p id="humidity">80%</p>
+                </div>
+
+                <div class="condition-card">
+                    <h4><i class="fa-solid fa-sun"></i> UV Index</h4>
+                    <p id="uvIndex">6</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <aside class="weekly-forecast">
+
+        <h3>7-Day Forecast</h3>
+
+        <div class="weekly-forecast-container" id="weekly-forecast-container">  </div>
+
+    </aside>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
