@@ -1,0 +1,487 @@
+
+/* =====================================
+   1. CSS RESET
+===================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   2. CSS VARIABLES
+===================================== */
+:root {
+
+    /* Colors */
+    --primary-color: #38404b;
+    --background-color: #0f1420;
+    --card-color: #48494a8b;
+    --text-color: #ffffff;
+    --muted-text: #94a3b8;
+
+    /* Weather accent colors */
+    --sunny: #facc15;
+    --rain: #38bdf8;
+    --cloud: #cbd5e1;
+    --storm: #a78bfa;
+
+    /* Typography */
+    --font-family: "Poppins", sans-serif;
+
+    /* Spacing system */
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Shadows */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =====================================
+   3. GLOBAL STYLES
+===================================== */
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+h3 {
+    padding: var(--space-md);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* =====================================
+   4. DASHBOARD LAYOUT
+===================================== */
+.dashboard {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+}
+
+.current-weather {
+    flex: 2;
+}
+
+.weekly-forecast {
+    flex: 1;
+}
+
+.current-weather,
+.weekly-forecast {
+
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+
+}
+
+/* =====================================
+   5. SEARCH BAR
+===================================== */
+.search-bar {
+    margin-bottom: var(--space-lg);
+
+
+}
+
+.search-bar input {
+    width: 100%;
+    padding: var(--space-md);
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: var(--muted-text);
+}
+
+.search-bar input:focus {
+    border: 2px solid var(--primary-color);
+}
+
+/* =====================================
+   6. CURRENT WEATHER
+===================================== */
+.weather-overview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+#cityName {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+#humidity {
+    color: var(--muted-text);
+    font-size: 1rem;
+}
+
+#currentTemp {
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.weather-icon img {
+    width: 140px;
+}
+
+/* =====================================
+   7. TODAY'S FORECAST
+===================================== */
+.today-forecast {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+    background-color: var(--card-color);
+    border-radius: var(--radius-lg);
+
+}
+
+.forecast-container {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md);
+    padding-top: 0;
+}
+
+.forecast-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    position: relative;
+    text-align: center;
+    min-height: 110px;
+}
+
+
+.forecast-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 10%;
+    right: 0;
+    width: 1px;
+    height: 80%;
+    background-color: var(--primary-color);
+}
+
+.forecast-time {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted-text);
+}
+
+.forecast-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.forecast-card p {
+    margin: 0;
+}
+
+.forecast-temp {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.active-hour {
+    background-color: rgba(79, 156, 255, 0.2);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    transform: translateY(-5px);
+    transition: all .3s ease;
+}
+
+
+
+
+
+/* =====================================
+   8. AIR CONDITIONS
+===================================== */
+.air-conditions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    background-color: var(--card-color);
+    border-radius: var(--radius-lg);
+}
+
+.air-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    padding: var(--space-md);
+    padding-top: 0;
+}
+
+.condition-card {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: var(--space-md);
+    padding: var(--space-md);
+
+}
+
+.condition-card h4 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--muted-text);
+}
+
+.condition-card h4 i {
+    margin-right: var(--space-sm);
+
+}
+
+.condition-card p {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+    margin-left: 28px;
+}
+
+#humidity {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+#windSpeed {
+    margin-left: 35px;
+}
+
+#uvIndex {
+    margin-left: 35px;
+}
+
+/* =====================================
+   9. WEEKLY FORECAST
+===================================== */
+.weekly-forecast {
+    background-color: var(--card-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: 48px;
+}
+
+.weekly-forecast-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+
+}
+
+.weekly-forecast-card {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-xl);
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.weekly-forecast-card:last-child {
+    border-bottom: none;
+}
+
+.forecast-day {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--muted-text);
+}
+
+.forecast-weather {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px;
+    gap: var(--space-lg);
+}
+
+.forecast-weather img {
+    width: 40px;
+}
+
+.forecast-weather p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--muted-text);
+}
+
+.forecast-temp {
+    margin-left: 44px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* =====================================
+   10. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+    .dashboard {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+}
+@media (max-width: 768px) {
+
+    .today-forecast,
+    .air-conditions,
+    .weekly-forecast {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 16px;
+    }
+
+}
+
+/*today forecast cards scrollable on mobile*/
+@media (max-width: 768px) {
+    .forecast-container {
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .forecast-card {
+        min-width: 90px;
+        flex: 0 0 auto;
+    }
+
+}
+/*air conditions cards scrollable on mobile*/
+@media (max-width: 768px) {
+    .air-condition-grid {
+        grid-template-columns: 1fr;
+
+    }
+}
+/* WEEKLY FORECAST - MOBILE*/
+@media (max-width: 768px) {
+
+    .weekly-forecast {
+        width: 90%;
+        align-self: center;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .weekly-forecast h3 {
+        
+        margin-bottom: 16px;
+    }
+
+    .weekly-forecast-container {
+        width: 100%;
+        
+    }
+
+    .weekly-forecast-card {
+        width: 100%;
+       
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+        column-gap: 16px;
+        border-bottom: 1px solid var(--primary-color);
+    }
+
+    .forecast-day {
+        font-size: 1.1rem;
+        
+    }
+
+    .forecast-weather {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+       
+    }
+
+    .forecast-weather img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .forecast-condition {
+        display: none;
+    }
+
+    .forecast-temp {
+        margin: 0;
+        font-size: 1.1rem;
+        white-space: nowrap;
+        text-align: right;
+    }
+}
+
+@media (max-width: 768px) {
+    #current-temp {
+        font-size: 3rem;
+    }
+
+    #city-name {
+        font-size: 1.5rem;
+    }
+}
+
