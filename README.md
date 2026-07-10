@@ -14,7 +14,9 @@ A responsive Weather Dashboard built with **HTML, CSS, JavaScript, and WeatherAP
 
 ## 📸 Preview
 
-> Add a screenshot or GIF of your application here.
+> <img width="1882" height="965" alt="image" src="https://github.com/user-attachments/assets/e2a7a1f3-050c-4d9d-bc2e-dc958b5a100f" />
+<img width="1890" height="957" alt="image" src="https://github.com/user-attachments/assets/034a8ffd-0d1a-41be-bdba-bd95d113b770" />
+
 
 ---
 
@@ -25,7 +27,6 @@ A responsive Weather Dashboard built with **HTML, CSS, JavaScript, and WeatherAP
 * 🕒 Today's hourly forecast (6 AM – 9 PM)
 * 📅 7-Day weather forecast
 * 📱 Fully responsive design
-* 📍 Highlights the current forecast hour
 * 🌤️ Dynamic weather icons
 * ⚡ Live weather data using WeatherAPI
 
